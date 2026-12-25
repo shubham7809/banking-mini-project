@@ -1,9 +1,0 @@
-package exception;
-
-public class InsufficientSharesException extends Exception {
-    private static final long serialVersionUID = 1L;
-
-    public InsufficientSharesException(String message) {
-        super(message);
-    }
-}

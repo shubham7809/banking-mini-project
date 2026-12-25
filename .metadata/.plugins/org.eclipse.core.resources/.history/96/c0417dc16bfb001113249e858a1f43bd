@@ -1,0 +1,9 @@
+package com.bank.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import com.bank.exception.InsuffientBalanceException;
+
+public class Account {
+
+}

@@ -1,0 +1,59 @@
+package com.bank.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import com.bank.exception.InsuffientBalanceException;
+
+public abstract class Account {
+	private final String accountNo;
+	private final String holderName;
+	private double balance;
+	private final List<Transaction> transactions = new ArrayList<>();
+	
+	public Account(String accountNo, String holderName, double openingBalance) {
+		this.accountNo = accountNo;
+		this.holderName = holderName;
+		this.balance = openingBalance;
+	}
+	
+	public void deposit(double amount) {
+		if(amount<=0) throw newe IllegalArgumentException("Amount must be positive");
+		balance += amount;
+		
+		record(TransactionType.DEPOSIT, amount);
+	}
+		
+	public abstact void withdraw(double amount) throws InsufficientBalanceException;
+	
+	public abstract String getAccount type();
+	
+	protected void debit(double amount, TransactionType type) {
+		balance += amount ;
+		record (type ,amount);
+	}
+	
+	private void record(TransactionType type,  double amount ) {
+		transactions.add(new Transaction(type, amount, balance));
+	}
+	
+	public String getAccountNo() {
+		return accountNo;
+	}
+	
+	public String getHolderName() {
+		return holderName;
+	}
+	
+	public double getBalance() {
+		return balance;
+	}
+	public List<Transaction> getTransactions(){
+		return transactions;
+	}
+	
+	@Override
+	public String to String() {
+		return getAccountType() + "| " + accountNo + "|"+ holderName +"| Balance "+ balance;
+	}
+
+}

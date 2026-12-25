@@ -1,0 +1,17 @@
+package com.bank.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import com.bank.exception.InsuffientBalanceException;
+
+public abstract class Account {
+	private final String accountN0;
+	private final String Name;
+	private double balance;
+	private final List<Transaction> transactions = new ArrayList<>();
+	
+	
+	
+	
+
+}

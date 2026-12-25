@@ -1,0 +1,30 @@
+package com.bank.model;
+
+import com.bank.exception.InsuffientBalanceException;
+
+public class SavingsAccount extends Account{
+	private static final double MIN_BALANCE  = 500;
+	private static final double INTEREST_RATE = 0.04;
+	
+	public SavingsAccount(String accNo, String name ,double openingBalance) {
+		super(accNo, name, openingBalance);
+	}
+	
+	@Override
+	public void withdraw(double amount ) throws InsuffientBalanceException {
+		if(amount<=0) throw new IllegalArgumentException("Amount must be positive");
+		if(getBalance() - amount < MIN_BALANCE) throw new InsufficientBalanceException("Saving account must be minimum balance of "+MIN_BALANCE);
+		
+		debit(amount ,TransactionType.WITHDRAW);
+	}
+	
+	public void addInterst() {
+		credit(getBalance() * INTEREST_RATE. TransactionType.INTERST);
+	}
+	
+	@Override
+	public String getAccountType() {
+		return "SAVINGS";
+	}
+
+}
